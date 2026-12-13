@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <style>
+        body {
+            background-color: #fffdd0;
+            font-family: "times new roman", serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .title {
+            font-size: 48px;
+            color: #333;
+            font-style: italic;
+        }
+        .title span {
+            color: #5c3d1f;
+        }
+        .container{
+            font-size: x-large;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            margin: 1rem;
+        }
+        #text{
+            text-decoration: underline;
+            color: cadetblue;
+        }
+        #hiddentext{
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            display: none;
+            padding: 1.5rem;
+            margin: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <h1>Demo <span>Website</span></h1>
+    </div>
+    <div class="container">
+        <p id="text">This is the demo website for demo website testing purposes.</p>
+        <button id="btn">Click me!</button>
+        <p id="hiddentext" style="display: none;">You clicked it!</p>
+    </div>
+    <script>
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
+        const button = document.getElementById("btn");
+        const text = document.getElementById("text");
+        const hiddentext = document.getElementById("hiddentext");
+
+        button.addEventListener("click", () => {
+            switch (hiddentext.style.display){
+
+                case "none":
+                    hiddentext.style.display = "flex";
+                    return;
+                
+                case "flex":
+                    hiddentext.style.display = "none";
+                    return;
+
+                default:
+                    console.log("style display of text is neither none or flex");
+                    return;
+
+            }
+        });
+
+        text.addEventListener("click", async() => {
+            const ogtext = text.innerHTML;
+            text.innerHTML = "Not a link"
+            await wait(2000);
+            text.innerHTML = ogtext;
+        });
+    </script>
+</body>
+</html>
